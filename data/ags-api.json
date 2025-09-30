@@ -56,36 +56,12 @@
     "kind": "Function"
   },
   {
-    "label": "EnableInterface",
-    "insertText": "EnableInterface();",
-    "detail": "EnableInterface()",
-    "documentation": "Re-enables the player interface.",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#enableinterface",
-    "kind": "Function"
-  },
-  {
-    "label": "EndCutscene",
-    "insertText": "EndCutscene();",
-    "detail": "EndCutscene()",
-    "documentation": "Marks the end of a skippable cutscene. Returns 0 if watched, 1 if skipped.",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#endcutscene",
-    "kind": "Function"
-  },
-  {
-    "label": "GetFontHeight",
-    "insertText": "GetFontHeight(${1:font});",
-    "detail": "int GetFontHeight(int font)",
-    "documentation": "Returns the given font's height in pixels (3.4.1+).",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#getfontheight",
-    "kind": "Function"
-  },
-  {
-    "label": "GetFontLineSpacing",
-    "insertText": "GetFontLineSpacing(${1:font});",
-    "detail": "int GetFontLineSpacing(int font)",
-    "documentation": "Returns the line step for a font (3.4.1+).",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#getfontlinespacing",
-    "kind": "Function"
+    "label": "Display",
+    "insertText": "Display(${1:message})",
+    "detail": "Display(message:string, ...) -> void",
+    "documentation": "Shows a blocking message box. Accepts string formatting placeholders like %d and %s.",
+    "kind": "function",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_Message.html#display"
   },
   {
     "label": "DisplayAt",
@@ -128,11 +104,67 @@
     "kind": "Function"
   },
   {
+    "label": "EnableInterface",
+    "insertText": "EnableInterface();",
+    "detail": "EnableInterface()",
+    "documentation": "Re-enables the player interface.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#enableinterface",
+    "kind": "Function"
+  },
+  {
+    "label": "EndCutscene",
+    "insertText": "EndCutscene();",
+    "detail": "EndCutscene()",
+    "documentation": "Marks the end of a skippable cutscene. Returns 0 if watched, 1 if skipped.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#endcutscene",
+    "kind": "Function"
+  },
+  {
+    "label": "GetFontHeight",
+    "insertText": "GetFontHeight(${1:font});",
+    "detail": "int GetFontHeight(int font)",
+    "documentation": "Returns the given font's height in pixels (3.4.1+).",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#getfontheight",
+    "kind": "Function"
+  },
+  {
+    "label": "GetFontLineSpacing",
+    "insertText": "GetFontLineSpacing(${1:font});",
+    "detail": "int GetFontLineSpacing(int font)",
+    "documentation": "Returns the line step for a font (3.4.1+).",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html#getfontlinespacing",
+    "kind": "Function"
+  },
+  {
+    "label": "Random",
+    "insertText": "Random(${1:max})",
+    "detail": "Random(max:int) -> int",
+    "documentation": "Returns a random number between 0 and max inclusive.",
+    "kind": "function",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html?#random"
+  },
+  {
+    "label": "SkipWait",
+    "insertText": "SkipWait();",
+    "detail": "void SkipWait()",
+    "documentation": "Cancels the currently active Wait*.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_Wait.html#skipwait",
+    "kind": "Function"
+  },
+  {
     "label": "Wait",
     "insertText": "Wait(${1:time});",
     "detail": "void Wait(int time)",
     "documentation": "Pause script for TIME loops (40 loops/sec by default).",
     "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_Wait.html#wait",
+    "kind": "Function"
+  },
+  {
+    "label": "WaitInput",
+    "insertText": "WaitInput(${1:types}, ${2:timeout});",
+    "detail": "int WaitInput(InputType types, int timeout = -1)",
+    "documentation": "Wait for selected input types or timeout (3.6.0+).",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_Wait.html#waitinput",
     "kind": "Function"
   },
   {
@@ -160,20 +192,76 @@
     "kind": "Function"
   },
   {
-    "label": "WaitInput",
-    "insertText": "WaitInput(${1:types}, ${2:timeout});",
-    "detail": "int WaitInput(InputType types, int timeout = -1)",
-    "documentation": "Wait for selected input types or timeout (3.6.0+).",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_Wait.html#waitinput",
-    "kind": "Function"
+    "label": "AudioChannel.Stop",
+    "insertText": "AudioChannel.Stop()",
+    "detail": "AudioChannel.Stop() -> void",
+    "documentation": "Stops playback on this channel.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/AudioChannel.html#audiochannelstop"
   },
   {
-    "label": "SkipWait",
-    "insertText": "SkipWait();",
-    "detail": "void SkipWait()",
-    "documentation": "Cancels the currently active Wait*.",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_Wait.html#skipwait",
-    "kind": "Function"
+    "label": "AudioChannel.Volume",
+    "insertText": "AudioChannel.Volume",
+    "detail": "AudioChannel.Volume -> int (get/set)",
+    "documentation": "Playback volume for this channel (0-100).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/AudioChannel.html#audiochannelvolume"
+  },
+  {
+    "label": "AudioClip.Play",
+    "insertText": "AudioClip.Play(${1:priority}${2:, repeat}${3:, volume})",
+    "detail": "AudioClip.Play(optional priority:int, optional repeat:RepeatStyle, optional volume:int) -> AudioChannel*",
+    "documentation": "Starts playing the clip and returns the channel.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/AudioClip.html#audioclipplay"
+  },
+  {
+    "label": "Button.Animate",
+    "insertText": "Button.Animate(${1:view}, ${2:loop}, ${3:delay}${4:, repeat}${5:, direction}${6:, frame}${7:, volume})",
+    "detail": "Button.Animate(view:int, loop:int, delay:int, optional repeat:RepeatStyle, optional direction:Direction, optional frame:int, optional volume:int) -> void",
+    "documentation": "Animates a GUI Button using a view. Useful for animated UI.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Button.html#buttonanimate"
+  },
+  {
+    "label": "Button.Text",
+    "insertText": "Button.Text",
+    "detail": "Button.Text -> String (get/set)",
+    "documentation": "Gets or sets the button's text.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Button.html#buttontext"
+  },
+  {
+    "label": "Camera.Create",
+    "insertText": "Camera.Create()",
+    "detail": "Camera.Create() -> Camera*",
+    "documentation": "Creates a new camera.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#cameracreate"
+  },
+  {
+    "label": "Camera.Delete",
+    "insertText": "Camera.Delete()",
+    "detail": "Camera.Delete() -> void",
+    "documentation": "Deletes a camera and unlinks it from any viewport.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#cameradelete"
+  },
+  {
+    "label": "Camera.SetAt",
+    "insertText": "Camera.SetAt(${1:x}, ${2:y})",
+    "detail": "Camera.SetAt(x:int, y:int) -> void",
+    "documentation": "Moves the camera to room coordinates and disables auto-tracking.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#camerasetat"
+  },
+  {
+    "label": "Camera.SetSize",
+    "insertText": "Camera.SetSize(${1:width}, ${2:height})",
+    "detail": "Camera.SetSize(width:int, height:int) -> void",
+    "documentation": "Sets the camera's capture width and height in room coordinates.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#camerasetsize"
   },
   {
     "label": "Character.AddInventory",
@@ -284,6 +372,24 @@
     "receiver": "Character"
   },
   {
+    "label": "Character.Say",
+    "insertText": "Say(${1:message});",
+    "detail": "Character.Say(string message, ...)",
+    "documentation": "Play character speech according to speech style; supports voice tags.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersay",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.StopMoving",
+    "insertText": "StopMoving();",
+    "detail": "Character.StopMoving()",
+    "documentation": "Stop movement and set standing frame for current loop.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterstopmoving",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
     "label": "Character.Walk",
     "insertText": "Walk(${1:x}, ${2:y}${3:, ${4:blocking}}${5:, ${6:walkWhere}});",
     "detail": "Character.Walk(int x, int y, optional BlockingStyle, optional WalkWhere)",
@@ -302,40 +408,238 @@
     "receiver": "Character"
   },
   {
-    "label": "Character.StopMoving",
-    "insertText": "StopMoving();",
-    "detail": "Character.StopMoving()",
-    "documentation": "Stop movement and set standing frame for current loop.",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterstopmoving",
-    "kind": "Method",
-    "receiver": "Character"
+    "label": "DrawingSurface.Clear",
+    "insertText": "DrawingSurface.Clear(${1:color})",
+    "detail": "DrawingSurface.Clear(optional color:int) -> void",
+    "documentation": "Clears the surface to a color or to full transparency.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfaceclear"
   },
   {
-    "label": "Character.Say",
-    "insertText": "Say(${1:message});",
-    "detail": "Character.Say(string message, ...)",
-    "documentation": "Play character speech according to speech style; supports voice tags.",
-    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersay",
-    "kind": "Method",
-    "receiver": "Character"
+    "label": "DrawingSurface.CreateCopy",
+    "insertText": "DrawingSurface.CreateCopy()",
+    "detail": "DrawingSurface.CreateCopy() -> DrawingSurface*",
+    "documentation": "Creates a copy of the current surface (for later restoration).",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacecreatecopy"
   },
   {
-    "label": "Display",
-    "insertText": "Display(${1:message})",
-    "detail": "Display(message:string, ...) -> void",
-    "documentation": "Shows a blocking message box. Accepts string formatting placeholders like %d and %s.",
-    "kind": "function",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_Message.html#display"
+    "label": "DrawingSurface.DrawImage",
+    "insertText": "DrawingSurface.DrawImage(${1:x}, ${2:y}, ${3:slot}${4:, transparency}${5:, width}${6:, height}${7:, cut_x}${8:, cut_y}${9:, cut_width}${10:, cut_height})",
+    "detail": "DrawingSurface.DrawImage(x:int, y:int, slot:int, optional transparency:int, optional width:int, optional height:int, optional cut_x:int, optional cut_y:int, optional cut_width:int, optional cut_height:int) -> void",
+    "documentation": "Draws a sprite onto the surface with optional opacity, resize and cut rectangle.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawimage"
   },
   {
-    "label": "Random",
-    "insertText": "Random(${1:max})",
-    "detail": "Random(max:int) -> int",
-    "documentation": "Returns a random number between 0 and max inclusive.",
-    "kind": "function",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Globalfunctions_General.html?#random"
+    "label": "DrawingSurface.DrawLine",
+    "insertText": "DrawingSurface.DrawLine(${1:x1}, ${2:y1}, ${3:x2}, ${4:y2}${5:, thickness})",
+    "detail": "DrawingSurface.DrawLine(from_x:int, from_y:int, to_x:int, to_y:int, optional thickness:int) -> void",
+    "documentation": "Draws a line in the current drawing color.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawline"
   },
   {
+    "label": "DrawingSurface.DrawPixel",
+    "insertText": "DrawingSurface.DrawPixel(${1:x}, ${2:y})",
+    "detail": "DrawingSurface.DrawPixel(x:int, y:int) -> void",
+    "documentation": "Draws a single pixel.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawpixel"
+  },
+  {
+    "label": "DrawingSurface.DrawRectangle",
+    "insertText": "DrawingSurface.DrawRectangle(${1:x1}, ${2:y1}, ${3:x2}, ${4:y2})",
+    "detail": "DrawingSurface.DrawRectangle(x1:int, y1:int, x2:int, y2:int) -> void",
+    "documentation": "Draws a filled rectangle using the current color.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawrectangle"
+  },
+  {
+    "label": "DrawingSurface.DrawString",
+    "insertText": "DrawingSurface.DrawString(${1:x}, ${2:y}, ${3:font}, ${4:text})",
+    "detail": "DrawingSurface.DrawString(x:int, y:int, font:FontType, text:string, ...) -> void",
+    "documentation": "Draws single-line text using the current drawing color.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawstring"
+  },
+  {
+    "label": "DrawingSurface.DrawStringWrapped",
+    "insertText": "DrawingSurface.DrawStringWrapped(${1:x}, ${2:y}, ${3:width}, ${4:font}, ${5:alignment}, ${6:text})",
+    "detail": "DrawingSurface.DrawStringWrapped(x:int, y:int, width:int, font:FontType, alignment:Alignment, text:string, ...) -> void",
+    "documentation": "Draws wrapped text inside a virtual box with alignment.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawstringwrapped"
+  },
+  {
+    "label": "DrawingSurface.DrawTriangle",
+    "insertText": "DrawingSurface.DrawTriangle(${1:x1}, ${2:y1}, ${3:x2}, ${4:y2}, ${5:x3}, ${6:y3})",
+    "detail": "DrawingSurface.DrawTriangle(x1:int, y1:int, x2:int, y2:int, x3:int, y3:int) -> void",
+    "documentation": "Draws a filled triangle in the current color.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawtriangle"
+  },
+  {
+    "label": "DrawingSurface.Release",
+    "insertText": "DrawingSurface.Release()",
+    "detail": "DrawingSurface.Release() -> void",
+    "documentation": "Releases the surface and uploads changes for rendering. **Must** be called when done drawing.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacerelease"
+  },
+  {
+    "label": "DynamicSprite.ChangeCanvasSize",
+    "insertText": "DynamicSprite.ChangeCanvasSize(${1:width}, ${2:height}, ${3:x}, ${4:y})",
+    "detail": "DynamicSprite.ChangeCanvasSize(width:int, height:int, x:int, y:int) -> void",
+    "documentation": "Resizes the sprite's canvas; keeps existing pixels at an offset.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritechangecanvassize"
+  },
+  {
+    "label": "DynamicSprite.CopyTransparencyMask",
+    "insertText": "DynamicSprite.CopyTransparencyMask(${1:fromSpriteSlot})",
+    "detail": "DynamicSprite.CopyTransparencyMask(fromSpriteSlot:int) -> void",
+    "documentation": "Copies the transparency mask from another sprite slot.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecopytransparencymask"
+  },
+  {
+    "label": "DynamicSprite.Create",
+    "insertText": "DynamicSprite.Create(${1:width}, ${2:height}${3:, hasAlphaChannel})",
+    "detail": "DynamicSprite.Create(width:int, height:int, optional hasAlphaChannel:bool) -> DynamicSprite*",
+    "documentation": "Creates a blank dynamic sprite. Optionally with alpha channel.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreate"
+  },
+  {
+    "label": "DynamicSprite.CreateFromExistingSprite",
+    "insertText": "DynamicSprite.CreateFromExistingSprite(${1:spriteSlot}${2:, preserveAlphaChannel})",
+    "detail": "DynamicSprite.CreateFromExistingSprite(slot:int, optional preserveAlphaChannel:bool) -> DynamicSprite*",
+    "documentation": "Creates a dynamic sprite by copying an existing sprite slot.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromexistingsprite"
+  },
+  {
+    "label": "DynamicSprite.CreateFromFile",
+    "insertText": "DynamicSprite.CreateFromFile(${1:filename})",
+    "detail": "DynamicSprite.CreateFromFile(filename:string) -> DynamicSprite*",
+    "documentation": "Loads an external image (BMP, PCX) into a dynamic sprite.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromfile"
+  },
+  {
+    "label": "DynamicSprite.CreateFromSaveGame",
+    "insertText": "DynamicSprite.CreateFromSaveGame(${1:slot}, ${2:width}, ${3:height})",
+    "detail": "DynamicSprite.CreateFromSaveGame(saveSlot:int, width:int, height:int) -> DynamicSprite*",
+    "documentation": "Loads a save-game screenshot into a sprite at the requested size.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromsavegame"
+  },
+  {
+    "label": "DynamicSprite.CreateFromScreenShot",
+    "insertText": "DynamicSprite.CreateFromScreenShot(${1:width}${2:, height}${3:, layer})",
+    "detail": "DynamicSprite.CreateFromScreenShot(optional width:int, optional height:int, optional layer:RenderLayer) -> DynamicSprite*",
+    "documentation": "Creates a sprite from the current screen; optionally set size and captured layers.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromscreenshot"
+  },
+  {
+    "label": "DynamicSprite.Delete",
+    "insertText": "DynamicSprite.Delete()",
+    "detail": "DynamicSprite.Delete() -> void",
+    "documentation": "Disposes the dynamic sprite and frees memory.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritedelete"
+  },
+  {
+    "label": "GUI.Centre",
+    "insertText": "GUI.Centre()",
+    "detail": "GUI.Centre() -> void",
+    "documentation": "Centers the GUI on the screen.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guicentre"
+  },
+  {
+    "label": "GUI.GetAtScreenXY",
+    "insertText": "GUI.GetAtScreenXY(${1:x}, ${2:y})",
+    "detail": "GUI.GetAtScreenXY(x:int, y:int) -> GUI*",
+    "documentation": "Returns the GUI under given SCREEN coordinates.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guigetatscreenxy"
+  },
+  {
+    "label": "GUI.GetByName",
+    "insertText": "GUI.GetByName(${1:scriptName})",
+    "detail": "GUI.GetByName(scriptName:string) -> GUI*",
+    "documentation": "Returns GUI by its script name.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guigetbyname"
+  },
+  {
+    "label": "GUI.SetPosition",
+    "insertText": "GUI.SetPosition(${1:x}, ${2:y})",
+    "detail": "GUI.SetPosition(x:int, y:int) -> void",
+    "documentation": "Moves the GUI to (x,y).",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guisetposition"
+  },
+  {
+    "label": "GUI.SetSize",
+    "insertText": "GUI.SetSize(${1:width}, ${2:height})",
+    "detail": "GUI.SetSize(width:int, height:int) -> void",
+    "documentation": "Resizes the GUI.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guisetsize"
+  },
+  {
+    "label": "GUI.Transparency",
+    "insertText": "GUI.Transparency",
+    "detail": "GUI.Transparency -> int (get/set)",
+    "documentation": "Translucency in percent (0 = opaque, 100 = invisible).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guitransparency"
+  },
+  {
+    "label": "GUI.Visible",
+    "insertText": "GUI.Visible",
+    "detail": "GUI.Visible -> bool (get/set)",
+    "documentation": "Show or hide the GUI. Behavior depends on PopupStyle.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guivisible"
+  },
+  {
+    "label": "GUIControl.GetAtScreenXY",
+    "insertText": "GUIControl.GetAtScreenXY(${1:x}, ${2:y})",
+    "detail": "GUIControl.GetAtScreenXY(x:int, y:int) -> GUIControl*",
+    "documentation": "Returns GUI control under given SCREEN coordinates.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolgetatscreenxy"
+  },
+  {
+    "label": "GUIControl.GetByName",
+    "insertText": "GUIControl.GetByName(${1:scriptName})",
+    "detail": "GUIControl.GetByName(scriptName:string) -> GUIControl*",
+    "documentation": "Returns a control by its script name.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolgetbyname"
+  },
+  {
+    "label": "GUIControl.SetPosition",
+    "insertText": "GUIControl.SetPosition(${1:x}, ${2:y})",
+    "detail": "GUIControl.SetPosition(x:int, y:int) -> void",
+    "documentation": "Moves a control within its owning GUI.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolsetposition"
+  },
+  {
+    "label": "GUIControl.SetSize",
+    "insertText": "GUIControl.SetSize(${1:w}, ${2:h})",
+    "detail": "GUIControl.SetSize(width:int, height:int) -> void",
+    "documentation": "Resizes a control.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolsetsize"
+  },
+   {
     "label": "Game.ChangeTranslation",
     "insertText": "Game.ChangeTranslation(${1:name})",
     "detail": "Game.ChangeTranslation(name:string) -> bool",
@@ -400,236 +704,68 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/Game.html#gameresetdoonceonly"
   },
   {
-    "label": "Screen.RoomToScreenPoint",
-    "insertText": "Screen.RoomToScreenPoint(${1:rx}, ${2:ry})",
-    "detail": "Screen.RoomToScreenPoint(rx:int, ry:int) -> Point*",
-    "documentation": "Converts room coordinates to screen coordinates using the primary viewport.",
+    "label": "Hotspot.GetAtRoomXY",
+    "insertText": "Hotspot.GetAtRoomXY(${1:x}, ${2:y})",
+    "detail": "Hotspot.GetAtRoomXY(x:int, y:int) -> Hotspot*",
+    "documentation": "Returns the hotspot at ROOM coordinates.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Screen.html#screenroomtoscreenpoint"
+    "link": "https://adventuregamestudio.github.io/ags-manual/Hotspot.html#hotspotgetatroomxy"
   },
   {
-    "label": "Screen.ScreenToRoomPoint",
-    "insertText": "Screen.ScreenToRoomPoint(${1:sx}, ${2:sy}${3:, restrictToViewport})",
-    "detail": "Screen.ScreenToRoomPoint(sx:int, sy:int, optional restrictToViewport:bool) -> Point*",
-    "documentation": "Converts screen coordinates to room coordinates via the viewport under the cursor.",
+    "label": "InventoryItem.GetAtScreenXY",
+    "insertText": "InventoryItem.GetAtScreenXY(${1:x}, ${2:y})",
+    "detail": "InventoryItem.GetAtScreenXY(x:int, y:int) -> InventoryItem*",
+    "documentation": "Returns the inventory item at given SCREEN coordinates (only on custom InvWindow).",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Screen.html#screenscreentoroompoint"
+    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemgetatscreenxy"
   },
   {
-    "label": "Camera.Create",
-    "insertText": "Camera.Create()",
-    "detail": "Camera.Create() -> Camera*",
-    "documentation": "Creates a new camera.",
+    "label": "InventoryItem.GetByName",
+    "insertText": "InventoryItem.GetByName(${1:scriptName})",
+    "detail": "InventoryItem.GetByName(scriptName:string) -> InventoryItem*",
+    "documentation": "Finds an inventory item by its script name.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#cameracreate"
+    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemgetbyname"
   },
   {
-    "label": "Camera.Delete",
-    "insertText": "Camera.Delete()",
-    "detail": "Camera.Delete() -> void",
-    "documentation": "Deletes a camera and unlinks it from any viewport.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#cameradelete"
+    "label": "InventoryItem.Graphic",
+    "insertText": "InventoryItem.Graphic",
+    "detail": "InventoryItem.Graphic -> int (get/set)",
+    "documentation": "Sprite slot number used for the item image.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemgraphic"
   },
   {
-    "label": "Camera.SetAt",
-    "insertText": "Camera.SetAt(${1:x}, ${2:y})",
-    "detail": "Camera.SetAt(x:int, y:int) -> void",
-    "documentation": "Moves the camera to room coordinates and disables auto-tracking.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#camerasetat"
+    "label": "InventoryItem.Name",
+    "insertText": "InventoryItem.Name",
+    "detail": "InventoryItem.Name -> String (get/set)",
+    "documentation": "The display name of the item.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemname"
   },
   {
-    "label": "Camera.SetSize",
-    "insertText": "Camera.SetSize(${1:width}, ${2:height})",
-    "detail": "Camera.SetSize(width:int, height:int) -> void",
-    "documentation": "Sets the camera's capture width and height in room coordinates.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#camerasetsize"
+    "label": "Label.Text",
+    "insertText": "Label.Text",
+    "detail": "Label.Text -> String (get/set)",
+    "documentation": "Gets or sets the label's text.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Label.html#labeltext"
   },
   {
-    "label": "Viewport.Create",
-    "insertText": "Viewport.Create()",
-    "detail": "Viewport.Create() -> Viewport*",
-    "documentation": "Creates a new viewport.",
+    "label": "ListBox.AddItem",
+    "insertText": "ListBox.AddItem(${1:text})",
+    "detail": "ListBox.AddItem(text:string) -> void",
+    "documentation": "Appends a new entry to the list box.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportcreate"
+    "link": "https://adventuregamestudio.github.io/ags-manual/ListBox.html#listboxadditem"
   },
   {
-    "label": "Viewport.Delete",
-    "insertText": "Viewport.Delete()",
-    "detail": "Viewport.Delete() -> void",
-    "documentation": "Deletes a viewport.",
+    "label": "ListBox.RemoveItem",
+    "insertText": "ListBox.RemoveItem(${1:index})",
+    "detail": "ListBox.RemoveItem(index:int) -> void",
+    "documentation": "Removes an item at the given index.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportdelete"
-  },
-  {
-    "label": "Viewport.SetPosition",
-    "insertText": "Viewport.SetPosition(${1:x}, ${2:y}, ${3:width}, ${4:height})",
-    "detail": "Viewport.SetPosition(x:int, y:int, width:int, height:int) -> void",
-    "documentation": "Places the viewport on screen and resizes it.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportsetposition"
-  },
-  {
-    "label": "Viewport.RoomToScreenPoint",
-    "insertText": "Viewport.RoomToScreenPoint(${1:rx}, ${2:ry})",
-    "detail": "Viewport.RoomToScreenPoint(rx:int, ry:int) -> Point*",
-    "documentation": "Converts room coordinates to screen coordinates through this viewport.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportroomtoscreenpoint"
-  },
-  {
-    "label": "Viewport.ScreenToRoomPoint",
-    "insertText": "Viewport.ScreenToRoomPoint(${1:sx}, ${2:sy})",
-    "detail": "Viewport.ScreenToRoomPoint(sx:int, sy:int) -> Point*",
-    "documentation": "Converts screen coordinates to room coordinates through this viewport.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportscreentoroompoint"
-  },
-  {
-    "label": "DynamicSprite.Create",
-    "insertText": "DynamicSprite.Create(${1:width}, ${2:height}${3:, hasAlphaChannel})",
-    "detail": "DynamicSprite.Create(width:int, height:int, optional hasAlphaChannel:bool) -> DynamicSprite*",
-    "documentation": "Creates a blank dynamic sprite. Optionally with alpha channel.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreate"
-  },
-  {
-    "label": "DynamicSprite.CreateFromExistingSprite",
-    "insertText": "DynamicSprite.CreateFromExistingSprite(${1:spriteSlot}${2:, preserveAlphaChannel})",
-    "detail": "DynamicSprite.CreateFromExistingSprite(slot:int, optional preserveAlphaChannel:bool) -> DynamicSprite*",
-    "documentation": "Creates a dynamic sprite by copying an existing sprite slot.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromexistingsprite"
-  },
-  {
-    "label": "DynamicSprite.CreateFromFile",
-    "insertText": "DynamicSprite.CreateFromFile(${1:filename})",
-    "detail": "DynamicSprite.CreateFromFile(filename:string) -> DynamicSprite*",
-    "documentation": "Loads an external image (BMP, PCX) into a dynamic sprite.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromfile"
-  },
-  {
-    "label": "DynamicSprite.CreateFromSaveGame",
-    "insertText": "DynamicSprite.CreateFromSaveGame(${1:slot}, ${2:width}, ${3:height})",
-    "detail": "DynamicSprite.CreateFromSaveGame(saveSlot:int, width:int, height:int) -> DynamicSprite*",
-    "documentation": "Loads a save-game screenshot into a sprite at the requested size.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromsavegame"
-  },
-  {
-    "label": "DynamicSprite.CreateFromScreenShot",
-    "insertText": "DynamicSprite.CreateFromScreenShot(${1:width}${2:, height}${3:, layer})",
-    "detail": "DynamicSprite.CreateFromScreenShot(optional width:int, optional height:int, optional layer:RenderLayer) -> DynamicSprite*",
-    "documentation": "Creates a sprite from the current screen; optionally set size and captured layers.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecreatefromscreenshot"
-  },
-  {
-    "label": "DynamicSprite.ChangeCanvasSize",
-    "insertText": "DynamicSprite.ChangeCanvasSize(${1:width}, ${2:height}, ${3:x}, ${4:y})",
-    "detail": "DynamicSprite.ChangeCanvasSize(width:int, height:int, x:int, y:int) -> void",
-    "documentation": "Resizes the sprite's canvas; keeps existing pixels at an offset.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritechangecanvassize"
-  },
-  {
-    "label": "DynamicSprite.CopyTransparencyMask",
-    "insertText": "DynamicSprite.CopyTransparencyMask(${1:fromSpriteSlot})",
-    "detail": "DynamicSprite.CopyTransparencyMask(fromSpriteSlot:int) -> void",
-    "documentation": "Copies the transparency mask from another sprite slot.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritecopytransparencymask"
-  },
-  {
-    "label": "DynamicSprite.Delete",
-    "insertText": "DynamicSprite.Delete()",
-    "detail": "DynamicSprite.Delete() -> void",
-    "documentation": "Disposes the dynamic sprite and frees memory.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritedelete"
-  },
-  {
-    "label": "DrawingSurface.Clear",
-    "insertText": "DrawingSurface.Clear(${1:color})",
-    "detail": "DrawingSurface.Clear(optional color:int) -> void",
-    "documentation": "Clears the surface to a color or to full transparency.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfaceclear"
-  },
-  {
-    "label": "DrawingSurface.CreateCopy",
-    "insertText": "DrawingSurface.CreateCopy()",
-    "detail": "DrawingSurface.CreateCopy() -> DrawingSurface*",
-    "documentation": "Creates a copy of the current surface (for later restoration).",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacecreatecopy"
-  },
-  {
-    "label": "DrawingSurface.DrawImage",
-    "insertText": "DrawingSurface.DrawImage(${1:x}, ${2:y}, ${3:slot}${4:, transparency}${5:, width}${6:, height}${7:, cut_x}${8:, cut_y}${9:, cut_width}${10:, cut_height})",
-    "detail": "DrawingSurface.DrawImage(x:int, y:int, slot:int, optional transparency:int, optional width:int, optional height:int, optional cut_x:int, optional cut_y:int, optional cut_width:int, optional cut_height:int) -> void",
-    "documentation": "Draws a sprite onto the surface with optional opacity, resize and cut rectangle.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawimage"
-  },
-  {
-    "label": "DrawingSurface.DrawLine",
-    "insertText": "DrawingSurface.DrawLine(${1:x1}, ${2:y1}, ${3:x2}, ${4:y2}${5:, thickness})",
-    "detail": "DrawingSurface.DrawLine(from_x:int, from_y:int, to_x:int, to_y:int, optional thickness:int) -> void",
-    "documentation": "Draws a line in the current drawing color.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawline"
-  },
-  {
-    "label": "DrawingSurface.DrawString",
-    "insertText": "DrawingSurface.DrawString(${1:x}, ${2:y}, ${3:font}, ${4:text})",
-    "detail": "DrawingSurface.DrawString(x:int, y:int, font:FontType, text:string, ...) -> void",
-    "documentation": "Draws single-line text using the current drawing color.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawstring"
-  },
-  {
-    "label": "DrawingSurface.DrawStringWrapped",
-    "insertText": "DrawingSurface.DrawStringWrapped(${1:x}, ${2:y}, ${3:width}, ${4:font}, ${5:alignment}, ${6:text})",
-    "detail": "DrawingSurface.DrawStringWrapped(x:int, y:int, width:int, font:FontType, alignment:Alignment, text:string, ...) -> void",
-    "documentation": "Draws wrapped text inside a virtual box with alignment.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawstringwrapped"
-  },
-  {
-    "label": "DrawingSurface.DrawRectangle",
-    "insertText": "DrawingSurface.DrawRectangle(${1:x1}, ${2:y1}, ${3:x2}, ${4:y2})",
-    "detail": "DrawingSurface.DrawRectangle(x1:int, y1:int, x2:int, y2:int) -> void",
-    "documentation": "Draws a filled rectangle using the current color.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawrectangle"
-  },
-  {
-    "label": "DrawingSurface.DrawTriangle",
-    "insertText": "DrawingSurface.DrawTriangle(${1:x1}, ${2:y1}, ${3:x2}, ${4:y2}, ${5:x3}, ${6:y3})",
-    "detail": "DrawingSurface.DrawTriangle(x1:int, y1:int, x2:int, y2:int, x3:int, y3:int) -> void",
-    "documentation": "Draws a filled triangle in the current color.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawtriangle"
-  },
-  {
-    "label": "DrawingSurface.DrawPixel",
-    "insertText": "DrawingSurface.DrawPixel(${1:x}, ${2:y})",
-    "detail": "DrawingSurface.DrawPixel(x:int, y:int) -> void",
-    "documentation": "Draws a single pixel.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacedrawpixel"
-  },
-  {
-    "label": "DrawingSurface.Release",
-    "insertText": "DrawingSurface.Release()",
-    "detail": "DrawingSurface.Release() -> void",
-    "documentation": "Releases the surface and uploads changes for rendering. **Must** be called when done drawing.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/DrawingSurface.html#drawingsurfacerelease"
+    "link": "https://adventuregamestudio.github.io/ags-manual/ListBox.html#listboxremoveitem"
   },
   {
     "label": "Mouse.ChangeModeGraphic",
@@ -662,6 +798,14 @@
     "documentation": "Checks if a mouse button is currently pressed.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/Mouse.html#mouseisbuttondown"
+  },
+  {
+    "label": "Mouse.Mode",
+    "insertText": "Mouse.Mode",
+    "detail": "Mouse.Mode -> int (get/set)",
+    "documentation": "Current cursor mode (e.g., eModeWalkto).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Mouse.html#mousemode"
   },
   {
     "label": "Mouse.SetBounds",
@@ -704,212 +848,20 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/Mouse.html#mousevisible"
   },
   {
-    "label": "Mouse.Mode",
-    "insertText": "Mouse.Mode",
-    "detail": "Mouse.Mode -> int (get/set)",
-    "documentation": "Current cursor mode (e.g., eModeWalkto).",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Mouse.html#mousemode"
-  },
-  {
-    "label": "GUI.GetAtScreenXY",
-    "insertText": "GUI.GetAtScreenXY(${1:x}, ${2:y})",
-    "detail": "GUI.GetAtScreenXY(x:int, y:int) -> GUI*",
-    "documentation": "Returns the GUI under given SCREEN coordinates.",
+    "label": "Object.Animate",
+    "insertText": "Object.Animate(${1:view}, ${2:loop}, ${3:delay}${4:, repeat}${5:, direction}${6:, blocking})",
+    "detail": "Object.Animate(view:int, loop:int, delay:int, optional repeat:RepeatStyle, optional direction:Direction, optional blocking:BlockingStyle) -> void",
+    "documentation": "Animates a room object using a view.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guigetatscreenxy"
+    "link": "https://adventuregamestudio.github.io/ags-manual/Object.html#objectanimate"
   },
   {
-    "label": "GUI.GetByName",
-    "insertText": "GUI.GetByName(${1:scriptName})",
-    "detail": "GUI.GetByName(scriptName:string) -> GUI*",
-    "documentation": "Returns GUI by its script name.",
+    "label": "Object.GetAtRoomXY",
+    "insertText": "Object.GetAtRoomXY(${1:x}, ${2:y})",
+    "detail": "Object.GetAtRoomXY(x:int, y:int) -> Object*",
+    "documentation": "Returns the room object at given ROOM coordinates, if any.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guigetbyname"
-  },
-  {
-    "label": "GUI.Centre",
-    "insertText": "GUI.Centre()",
-    "detail": "GUI.Centre() -> void",
-    "documentation": "Centers the GUI on the screen.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guicentre"
-  },
-  {
-    "label": "GUI.SetPosition",
-    "insertText": "GUI.SetPosition(${1:x}, ${2:y})",
-    "detail": "GUI.SetPosition(x:int, y:int) -> void",
-    "documentation": "Moves the GUI to (x,y).",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guisetposition"
-  },
-  {
-    "label": "GUI.SetSize",
-    "insertText": "GUI.SetSize(${1:width}, ${2:height})",
-    "detail": "GUI.SetSize(width:int, height:int) -> void",
-    "documentation": "Resizes the GUI.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guisetsize"
-  },
-  {
-    "label": "GUI.Visible",
-    "insertText": "GUI.Visible",
-    "detail": "GUI.Visible -> bool (get/set)",
-    "documentation": "Show or hide the GUI. Behavior depends on PopupStyle.",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guivisible"
-  },
-  {
-    "label": "GUI.Transparency",
-    "insertText": "GUI.Transparency",
-    "detail": "GUI.Transparency -> int (get/set)",
-    "documentation": "Translucency in percent (0 = opaque, 100 = invisible).",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guitransparency"
-  },
-  {
-    "label": "GUIControl.GetAtScreenXY",
-    "insertText": "GUIControl.GetAtScreenXY(${1:x}, ${2:y})",
-    "detail": "GUIControl.GetAtScreenXY(x:int, y:int) -> GUIControl*",
-    "documentation": "Returns GUI control under given SCREEN coordinates.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolgetatscreenxy"
-  },
-  {
-    "label": "GUIControl.GetByName",
-    "insertText": "GUIControl.GetByName(${1:scriptName})",
-    "detail": "GUIControl.GetByName(scriptName:string) -> GUIControl*",
-    "documentation": "Returns a control by its script name.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolgetbyname"
-  },
-  {
-    "label": "GUIControl.SetPosition",
-    "insertText": "GUIControl.SetPosition(${1:x}, ${2:y})",
-    "detail": "GUIControl.SetPosition(x:int, y:int) -> void",
-    "documentation": "Moves a control within its owning GUI.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolsetposition"
-  },
-  {
-    "label": "GUIControl.SetSize",
-    "insertText": "GUIControl.SetSize(${1:w}, ${2:h})",
-    "detail": "GUIControl.SetSize(width:int, height:int) -> void",
-    "documentation": "Resizes a control.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/GUIControl.html#guicontrolsetsize"
-  },
-  {
-    "label": "Button.Animate",
-    "insertText": "Button.Animate(${1:view}, ${2:loop}, ${3:delay}${4:, repeat}${5:, direction}${6:, frame}${7:, volume})",
-    "detail": "Button.Animate(view:int, loop:int, delay:int, optional repeat:RepeatStyle, optional direction:Direction, optional frame:int, optional volume:int) -> void",
-    "documentation": "Animates a GUI Button using a view. Useful for animated UI.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Button.html#buttonanimate"
-  },
-  {
-    "label": "Button.Text",
-    "insertText": "Button.Text",
-    "detail": "Button.Text -> String (get/set)",
-    "documentation": "Gets or sets the button's text.",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Button.html#buttontext"
-  },
-  {
-    "label": "Label.Text",
-    "insertText": "Label.Text",
-    "detail": "Label.Text -> String (get/set)",
-    "documentation": "Gets or sets the label's text.",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Label.html#labeltext"
-  },
-  {
-    "label": "ListBox.AddItem",
-    "insertText": "ListBox.AddItem(${1:text})",
-    "detail": "ListBox.AddItem(text:string) -> void",
-    "documentation": "Appends a new entry to the list box.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/ListBox.html#listboxadditem"
-  },
-  {
-    "label": "ListBox.RemoveItem",
-    "insertText": "ListBox.RemoveItem(${1:index})",
-    "detail": "ListBox.RemoveItem(index:int) -> void",
-    "documentation": "Removes an item at the given index.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/ListBox.html#listboxremoveitem"
-  },
-  {
-    "label": "Slider.Value",
-    "insertText": "Slider.Value",
-    "detail": "Slider.Value -> int (get/set)",
-    "documentation": "Gets or sets the slider's position.",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Slider.html#slidervalue"
-  },
-  {
-    "label": "TextBox.Text",
-    "insertText": "TextBox.Text",
-    "detail": "TextBox.Text -> String (get/set)",
-    "documentation": "Gets or sets the textbox content.",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/TextBox.html#textboxtext"
-  },
-  {
-    "label": "InventoryItem.GetAtScreenXY",
-    "insertText": "InventoryItem.GetAtScreenXY(${1:x}, ${2:y})",
-    "detail": "InventoryItem.GetAtScreenXY(x:int, y:int) -> InventoryItem*",
-    "documentation": "Returns the inventory item at given SCREEN coordinates (only on custom InvWindow).",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemgetatscreenxy"
-  },
-  {
-    "label": "InventoryItem.GetByName",
-    "insertText": "InventoryItem.GetByName(${1:scriptName})",
-    "detail": "InventoryItem.GetByName(scriptName:string) -> InventoryItem*",
-    "documentation": "Finds an inventory item by its script name.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemgetbyname"
-  },
-  {
-    "label": "InventoryItem.Graphic",
-    "insertText": "InventoryItem.Graphic",
-    "detail": "InventoryItem.Graphic -> int (get/set)",
-    "documentation": "Sprite slot number used for the item image.",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemgraphic"
-  },
-  {
-    "label": "InventoryItem.Name",
-    "insertText": "InventoryItem.Name",
-    "detail": "InventoryItem.Name -> String (get/set)",
-    "documentation": "The display name of the item.",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/InventoryItem.html#inventoryitemname"
-  },
-  {
-    "label": "AudioClip.Play",
-    "insertText": "AudioClip.Play(${1:priority}${2:, repeat}${3:, volume})",
-    "detail": "AudioClip.Play(optional priority:int, optional repeat:RepeatStyle, optional volume:int) -> AudioChannel*",
-    "documentation": "Starts playing the clip and returns the channel.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/AudioClip.html#audioclipplay"
-  },
-  {
-    "label": "AudioChannel.Stop",
-    "insertText": "AudioChannel.Stop()",
-    "detail": "AudioChannel.Stop() -> void",
-    "documentation": "Stops playback on this channel.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/AudioChannel.html#audiochannelstop"
-  },
-  {
-    "label": "AudioChannel.Volume",
-    "insertText": "AudioChannel.Volume",
-    "detail": "AudioChannel.Volume -> int (get/set)",
-    "documentation": "Playback volume for this channel (0-100).",
-    "kind": "property",
-    "link": "https://adventuregamestudio.github.io/ags-manual/AudioChannel.html#audiochannelvolume"
+    "link": "https://adventuregamestudio.github.io/ags-manual/Object.html#objectgetatroomxy"
   },
   {
     "label": "Overlay.CreateGraphical",
@@ -936,20 +888,20 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/Overlay.html#overlayremove"
   },
   {
+    "label": "Region.GetAtRoomXY",
+    "insertText": "Region.GetAtRoomXY(${1:x}, ${2:y})",
+    "detail": "Region.GetAtRoomXY(x:int, y:int) -> Region*",
+    "documentation": "Returns the region at ROOM coordinates.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Region.html#regiongetatroomxy"
+  },
+  {
     "label": "Room.GetDrawingSurfaceForBackground",
     "insertText": "Room.GetDrawingSurfaceForBackground(${1:frame})",
     "detail": "Room.GetDrawingSurfaceForBackground(optional frame:int) -> DrawingSurface*",
     "documentation": "Returns a DrawingSurface for the room background frame.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomgetdrawingsurfaceforbackground"
-  },
-  {
-    "label": "Room.ProcessClick",
-    "insertText": "Room.ProcessClick(${1:x}, ${2:y}, ${3:mode})",
-    "detail": "Room.ProcessClick(x:int, y:int, mode:CursorMode) -> void",
-    "documentation": "Simulates a click on the room at SCREEN coordinates in the given mode.",
-    "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomprocessclick"
   },
   {
     "label": "Room.GetProperty",
@@ -968,36 +920,44 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomgettextproperty"
   },
   {
-    "label": "Object.GetAtRoomXY",
-    "insertText": "Object.GetAtRoomXY(${1:x}, ${2:y})",
-    "detail": "Object.GetAtRoomXY(x:int, y:int) -> Object*",
-    "documentation": "Returns the room object at given ROOM coordinates, if any.",
+    "label": "Room.ProcessClick",
+    "insertText": "Room.ProcessClick(${1:x}, ${2:y}, ${3:mode})",
+    "detail": "Room.ProcessClick(x:int, y:int, mode:CursorMode) -> void",
+    "documentation": "Simulates a click on the room at SCREEN coordinates in the given mode.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Object.html#objectgetatroomxy"
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomprocessclick"
   },
   {
-    "label": "Object.Animate",
-    "insertText": "Object.Animate(${1:view}, ${2:loop}, ${3:delay}${4:, repeat}${5:, direction}${6:, blocking})",
-    "detail": "Object.Animate(view:int, loop:int, delay:int, optional repeat:RepeatStyle, optional direction:Direction, optional blocking:BlockingStyle) -> void",
-    "documentation": "Animates a room object using a view.",
+    "label": "Screen.RoomToScreenPoint",
+    "insertText": "Screen.RoomToScreenPoint(${1:rx}, ${2:ry})",
+    "detail": "Screen.RoomToScreenPoint(rx:int, ry:int) -> Point*",
+    "documentation": "Converts room coordinates to screen coordinates using the primary viewport.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Object.html#objectanimate"
+    "link": "https://adventuregamestudio.github.io/ags-manual/Screen.html#screenroomtoscreenpoint"
   },
   {
-    "label": "Hotspot.GetAtRoomXY",
-    "insertText": "Hotspot.GetAtRoomXY(${1:x}, ${2:y})",
-    "detail": "Hotspot.GetAtRoomXY(x:int, y:int) -> Hotspot*",
-    "documentation": "Returns the hotspot at ROOM coordinates.",
+    "label": "Screen.ScreenToRoomPoint",
+    "insertText": "Screen.ScreenToRoomPoint(${1:sx}, ${2:sy}${3:, restrictToViewport})",
+    "detail": "Screen.ScreenToRoomPoint(sx:int, sy:int, optional restrictToViewport:bool) -> Point*",
+    "documentation": "Converts screen coordinates to room coordinates via the viewport under the cursor.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Hotspot.html#hotspotgetatroomxy"
+    "link": "https://adventuregamestudio.github.io/ags-manual/Screen.html#screenscreentoroompoint"
   },
   {
-    "label": "Region.GetAtRoomXY",
-    "insertText": "Region.GetAtRoomXY(${1:x}, ${2:y})",
-    "detail": "Region.GetAtRoomXY(x:int, y:int) -> Region*",
-    "documentation": "Returns the region at ROOM coordinates.",
+    "label": "Slider.Value",
+    "insertText": "Slider.Value",
+    "detail": "Slider.Value -> int (get/set)",
+    "documentation": "Gets or sets the slider's position.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Slider.html#slidervalue"
+  },
+  {
+    "label": "System.GetEngineString",
+    "insertText": "System.GetEngineString(${1:which})",
+    "detail": "System.GetEngineString(which:EngineInfoString) -> String",
+    "documentation": "Returns an informational string from the engine (e.g., version).",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/Region.html#regiongetatroomxy"
+    "link": "https://adventuregamestudio.github.io/ags-manual/System.html#systemgetenginestring"
   },
   {
     "label": "System.Log",
@@ -1008,11 +968,51 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/System.html#systemlog"
   },
   {
-    "label": "System.GetEngineString",
-    "insertText": "System.GetEngineString(${1:which})",
-    "detail": "System.GetEngineString(which:EngineInfoString) -> String",
-    "documentation": "Returns an informational string from the engine (e.g., version).",
+    "label": "TextBox.Text",
+    "insertText": "TextBox.Text",
+    "detail": "TextBox.Text -> String (get/set)",
+    "documentation": "Gets or sets the textbox content.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/TextBox.html#textboxtext"
+  },
+  {
+    "label": "Viewport.Create",
+    "insertText": "Viewport.Create()",
+    "detail": "Viewport.Create() -> Viewport*",
+    "documentation": "Creates a new viewport.",
     "kind": "method",
-    "link": "https://adventuregamestudio.github.io/ags-manual/System.html#systemgetenginestring"
+    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportcreate"
+  },
+  {
+    "label": "Viewport.Delete",
+    "insertText": "Viewport.Delete()",
+    "detail": "Viewport.Delete() -> void",
+    "documentation": "Deletes a viewport.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportdelete"
+  },
+  {
+    "label": "Viewport.RoomToScreenPoint",
+    "insertText": "Viewport.RoomToScreenPoint(${1:rx}, ${2:ry})",
+    "detail": "Viewport.RoomToScreenPoint(rx:int, ry:int) -> Point*",
+    "documentation": "Converts room coordinates to screen coordinates through this viewport.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportroomtoscreenpoint"
+  },
+  {
+    "label": "Viewport.ScreenToRoomPoint",
+    "insertText": "Viewport.ScreenToRoomPoint(${1:sx}, ${2:sy})",
+    "detail": "Viewport.ScreenToRoomPoint(sx:int, sy:int) -> Point*",
+    "documentation": "Converts screen coordinates to room coordinates through this viewport.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportscreentoroompoint"
+  },
+  {
+    "label": "Viewport.SetPosition",
+    "insertText": "Viewport.SetPosition(${1:x}, ${2:y}, ${3:width}, ${4:height})",
+    "detail": "Viewport.SetPosition(x:int, y:int, width:int, height:int) -> void",
+    "documentation": "Places the viewport on screen and resizes it.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Viewport.html#viewportsetposition"
   }
 ]
