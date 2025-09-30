@@ -264,10 +264,18 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/Camera.html#camerasetsize"
   },
   {
+    "label": "Character.ActiveInventory",
+    "insertText": "ActiveInventory",
+    "detail": "Character.ActiveInventory -> InventoryItem*",
+    "documentation": "Currently 'active' inventory, used by some UIs; may be null.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteractiveinventory"
+  },
+  {
     "label": "Character.AddInventory",
-    "insertText": "AddInventory(${1:item}, ${2:addAtIndex});",
+    "insertText": "AddInventory(${1:item}${2:, ${3:addAtIndex}});",
     "detail": "Character.AddInventory(InventoryItem *item, optional int addAtIndex)",
-    "documentation": "Give an inventory item to the character (increase quantity if repeated).",
+    "documentation": "Add one quantity of an inventory item to the character; updates displays if needed.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteraddinventory",
     "kind": "Method",
     "receiver": "Character"
@@ -276,34 +284,106 @@
     "label": "Character.AddWaypoint",
     "insertText": "AddWaypoint(${1:x}, ${2:y});",
     "detail": "Character.AddWaypoint(int x, int y)",
-    "documentation": "Queue a direct move waypoint (ignores walkable areas).",
+    "documentation": "Queue a direct move to (x,y), ignoring walkable areas (path list).",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteraddwaypoint",
     "kind": "Method",
     "receiver": "Character"
   },
   {
     "label": "Character.Animate",
-    "insertText": "Animate(${1:loop}, ${2:delay}${3:, ${4:repeatStyle}}${5:, ${6:blocking}}${7:, ${8:direction}}${9:, ${10:frame}}${11:, ${12:volume}});",
+    "insertText": "Animate(${1:loop}, ${2:delay}${3:, ${4:repeat}}${5:, ${6:blocking}}${7:, ${8:direction}}${9:, ${10:frame}}${11:, ${12:volume}});",
     "detail": "Character.Animate(int loop, int delay, optional RepeatStyle, optional BlockingStyle, optional Direction, optional int frame, optional int volume)",
-    "documentation": "Start character animation with options for repeat, blocking, direction, start frame, and volume.",
+    "documentation": "Play an animation in the current view; supports repeat, blocking, direction, start frame and frame sound volume.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteranimate",
     "kind": "Method",
     "receiver": "Character"
   },
   {
+    "label": "Character.Animating",
+    "insertText": "Animating",
+    "detail": "Character.Animating -> bool (readonly)",
+    "documentation": "True if the character is currently animating (non-walk/talk/think animation).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteranimating"
+  },
+  {
+    "label": "Character.AnimationSpeed",
+    "insertText": "AnimationSpeed",
+    "detail": "Character.AnimationSpeed -> int",
+    "documentation": "Base speed for animations (game loops per frame).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteranimationspeed"
+  },
+  {
+    "label": "Character.AnimationVolume",
+    "insertText": "AnimationVolume",
+    "detail": "Character.AnimationVolume -> int",
+    "documentation": "Relative volume for frame-linked sounds (percent).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteranimationvolume"
+  },
+  {
+    "label": "Character.Baseline",
+    "insertText": "Baseline",
+    "detail": "Character.Baseline -> int",
+    "documentation": "Vertical baseline for draw ordering; affects walk-behinds.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterbaseline"
+  },
+  {
+    "label": "Character.BlinkInterval",
+    "insertText": "BlinkInterval",
+    "detail": "Character.BlinkInterval -> int",
+    "documentation": "Interval between blink animations (in ticks).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterblinkinterval"
+  },
+  {
+    "label": "Character.BlinkView",
+    "insertText": "BlinkView",
+    "detail": "Character.BlinkView -> int",
+    "documentation": "View used for blinking portrait; set -1 to disable.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterblinkview"
+  },
+  {
+    "label": "Character.BlinkWhileThinking",
+    "insertText": "BlinkWhileThinking",
+    "detail": "Character.BlinkWhileThinking -> bool",
+    "documentation": "Whether the character may blink during thinking.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterblinkwhilethinking"
+  },
+  {
+    "label": "Character.BlockingHeight",
+    "insertText": "BlockingHeight",
+    "detail": "Character.BlockingHeight -> int",
+    "documentation": "Height of blocking rectangle; 0 = auto.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterblockingheight"
+  },
+  {
+    "label": "Character.BlockingWidth",
+    "insertText": "BlockingWidth",
+    "detail": "Character.BlockingWidth -> int",
+    "documentation": "Width of blocking rectangle; 0 = auto.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterblockingwidth"
+  },
+  {
     "label": "Character.ChangeRoom",
-    "insertText": "ChangeRoom(${1:room}, ${2:x}, ${3:y}${4:, ${5:direction}});",
+    "insertText": "ChangeRoom(${1:room}${2:, ${3:x}}${4:, ${5:y}}${6:, ${7:direction}});",
     "detail": "Character.ChangeRoom(int room_number, optional int x, optional int y, optional CharacterDirection direction)",
-    "documentation": "Move character to a different room (player's change is deferred until after current function).",
+    "documentation": "Move character to another room; for player, change is deferred until after the current function.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterchangeroom",
     "kind": "Method",
     "receiver": "Character"
   },
   {
     "label": "Character.ChangeRoomAutoPosition",
-    "insertText": "ChangeRoomAutoPosition(${1:room}, ${2:newPosition});",
+    "insertText": "ChangeRoomAutoPosition(${1:room}${2:, ${3:newPosition}});",
     "detail": "Character.ChangeRoomAutoPosition(int room_number, optional int newPosition)",
-    "documentation": "Player-only helper that auto-places character on a room edge.",
+    "documentation": "Player-only; change room and auto-place along an edge (1000/2000/3000/4000 + offset).",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterchangeroomautoposition",
     "kind": "Method",
     "receiver": "Character"
@@ -312,16 +392,48 @@
     "label": "Character.ChangeView",
     "insertText": "ChangeView(${1:view});",
     "detail": "Character.ChangeView(int view)",
-    "documentation": "Permanently change the character's normal view.",
+    "documentation": "Permanently change the character's normal walking view.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterchangeview",
     "kind": "Method",
     "receiver": "Character"
   },
   {
+    "label": "Character.Clickable",
+    "insertText": "Clickable",
+    "detail": "Character.Clickable -> bool",
+    "documentation": "Whether clicks target this character (LucasArts vs Sierra behavior).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterclickable"
+  },
+  {
+    "label": "Character.DestinationX",
+    "insertText": "DestinationX",
+    "detail": "Character.DestinationX -> int (readonly)",
+    "documentation": "Final X destination while moving.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterdestinationx"
+  },
+  {
+    "label": "Character.DestinationY",
+    "insertText": "DestinationY",
+    "detail": "Character.DestinationY -> int (readonly)",
+    "documentation": "Final Y destination while moving.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterdestinationy"
+  },
+  {
+    "label": "Character.DiagonalLoops",
+    "insertText": "DiagonalLoops",
+    "detail": "Character.DiagonalLoops -> bool",
+    "documentation": "Enable diagonal walking loops (4–7) as diagonals.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterdiagonalloops"
+  },
+  {
     "label": "Character.FaceCharacter",
     "insertText": "FaceCharacter(${1:toFace}${2:, ${3:blocking}});",
-    "detail": "Character.FaceCharacter(Character* toFace, optional BlockingStyle)",
-    "documentation": "Turn to face another character; may block depending on settings.",
+    "detail": "Character.FaceCharacter(Character *toFace, optional BlockingStyle)",
+    "documentation": "Turn to face another character; may block until turn completes.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterfacecharacter",
     "kind": "Method",
     "receiver": "Character"
@@ -330,7 +442,7 @@
     "label": "Character.FaceDirection",
     "insertText": "FaceDirection(${1:direction}${2:, ${3:blocking}});",
     "detail": "Character.FaceDirection(CharacterDirection direction, BlockingStyle=eBlock)",
-    "documentation": "Turn to face a direction; may block depending on settings.",
+    "documentation": "Turn to face a specific direction; may block until turn completes.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterfacedirection",
     "kind": "Method",
     "receiver": "Character"
@@ -339,7 +451,7 @@
     "label": "Character.FaceLocation",
     "insertText": "FaceLocation(${1:x}, ${2:y}${3:, ${4:blocking}});",
     "detail": "Character.FaceLocation(int x, int y, optional BlockingStyle)",
-    "documentation": "Turn to face a room coordinate; may block depending on settings.",
+    "documentation": "Turn to face given room coordinates; may block until turn completes.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterfacelocation",
     "kind": "Method",
     "receiver": "Character"
@@ -347,65 +459,662 @@
   {
     "label": "Character.FaceObject",
     "insertText": "FaceObject(${1:object}${2:, ${3:blocking}});",
-    "detail": "Character.FaceObject(Object* object, optional BlockingStyle)",
-    "documentation": "Turn to face a room object; may block depending on settings.",
+    "detail": "Character.FaceObject(Object *object, optional BlockingStyle)",
+    "documentation": "Turn to face a room object; may block until turn completes.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterfaceobject",
     "kind": "Method",
     "receiver": "Character"
   },
   {
+    "label": "Character.FollowCharacter",
+    "insertText": "FollowCharacter(${1:who}${2:, ${3:distance}}${4:, ${5:eagerness}});",
+    "detail": "Character.FollowCharacter(Character *who, optional int distance, optional int eagerness)",
+    "documentation": "Follow another character; distance/eagerness tune behavior (0/0 behaves like chasing).",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterfollowcharacter",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.Following",
+    "insertText": "Following",
+    "detail": "Character.Following -> Character* (readonly)",
+    "documentation": "Character currently being followed.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterfollowing"
+  },
+  {
+    "label": "Character.Frame",
+    "insertText": "Frame",
+    "detail": "Character.Frame -> int",
+    "documentation": "Current frame index within the active loop.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterframe"
+  },
+  {
+    "label": "Character.GetAtRoomXY",
+    "insertText": "GetAtRoomXY(${1:x}, ${2:y});",
+    "detail": "static Character* Character.GetAtRoomXY(int x, int y)",
+    "documentation": "Topmost character at given ROOM coordinates, or null.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactergetatroomxy",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.GetAtScreenXY",
+    "insertText": "GetAtScreenXY(${1:x}, ${2:y});",
+    "detail": "static Character* Character.GetAtScreenXY(int x, int y)",
+    "documentation": "Topmost character at given SCREEN coordinates, or null.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactergetatscreenxy",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.GetByName",
+    "insertText": "GetByName(${1:scriptName});",
+    "detail": "static Character* Character.GetByName(String scriptName)",
+    "documentation": "Return a character instance by its ScriptName, or null.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactergetbyname",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.GetProperty",
+    "insertText": "GetProperty(${1:property});",
+    "detail": "Character.GetProperty(String property) -> int",
+    "documentation": "Get numeric/boolean custom property for this character.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactergetproperty",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.GetTextProperty",
+    "insertText": "GetTextProperty(${1:property});",
+    "detail": "Character.GetTextProperty(String property) -> String",
+    "documentation": "Get text custom property for this character.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactergettextproperty",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.HasExplicitLight",
+    "insertText": "HasExplicitLight",
+    "detail": "Character.HasExplicitLight -> bool (readonly)",
+    "documentation": "True if per-character light is set explicitly.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterhasexplicitlight"
+  },
+  {
+    "label": "Character.HasExplicitTint",
+    "insertText": "HasExplicitTint",
+    "detail": "Character.HasExplicitTint -> bool (readonly)",
+    "documentation": "True if an explicit tint is applied.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterhasexplicittint"
+  },
+  {
+    "label": "Character.HasInventory",
+    "insertText": "HasInventory(${1:item});",
+    "detail": "Character.HasInventory(InventoryItem *item) -> bool",
+    "documentation": "Returns whether the character currently has the given inventory item.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterhasinventory",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.ID",
+    "insertText": "ID",
+    "detail": "Character.ID -> int (readonly)",
+    "documentation": "Editor-assigned character ID.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterid"
+  },
+  {
+    "label": "Character.IdleAnimationDelay",
+    "insertText": "IdleAnimationDelay",
+    "detail": "Character.IdleAnimationDelay -> int",
+    "documentation": "Idle animation delay in loops per frame.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteridleanimationdelay"
+  },
+  {
+    "label": "Character.IdleView",
+    "insertText": "IdleView",
+    "detail": "Character.IdleView -> int (readonly)",
+    "documentation": "Current idle view; -1 if none.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteridleview"
+  },
+  {
+    "label": "Character.IgnoreLighting",
+    "insertText": "IgnoreLighting",
+    "detail": "Character.IgnoreLighting -> bool",
+    "documentation": "Ignore region lighting/tints when true.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterignorelighting"
+  },
+  {
+    "label": "Character.IgnoreWalkbehinds",
+    "insertText": "IgnoreWalkbehinds",
+    "detail": "Character.IgnoreWalkbehinds -> bool",
+    "documentation": "Not recommended; bypass walk-behinds (legacy hack).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterignorewalkbehinds"
+  },
+  {
+    "label": "Character.InventoryQuantity",
+    "insertText": "InventoryQuantity",
+    "detail": "Character.InventoryQuantity[InventoryItem] -> int",
+    "documentation": "Quantity of a specific inventory item.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterinventoryquantity"
+  },
+  {
+    "label": "Character.IsCollidingWithChar",
+    "insertText": "IsCollidingWithChar(${1:other});",
+    "detail": "Character.IsCollidingWithChar(Character *other) -> bool",
+    "documentation": "Whether the two characters' blocking boxes currently collide.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteriscollidingwithchar",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.IsCollidingWithObject",
+    "insertText": "IsCollidingWithObject(${1:object});",
+    "detail": "Character.IsCollidingWithObject(Object *object) -> bool",
+    "documentation": "Whether the character collides with a room object.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteriscollidingwithobject",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.IsInteractionAvailable",
+    "insertText": "IsInteractionAvailable(${1:mode});",
+    "detail": "Character.IsInteractionAvailable(CursorMode mode) -> bool",
+    "documentation": "Check if there is any interaction defined for this character for the given mode.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterisinteractionavailable",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.LightLevel",
+    "insertText": "LightLevel",
+    "detail": "Character.LightLevel -> int",
+    "documentation": "Current explicit light amount for this character.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterlightlevel"
+  },
+  {
+    "label": "Character.LockView",
+    "insertText": "LockView(${1:view}${2:, ${3:stopMovement}});",
+    "detail": "Character.LockView(int view, optional StopMovementStyle)",
+    "documentation": "Lock the character to a specific view until UnlockView.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterlockview",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.LockViewAligned",
+    "insertText": "LockViewAligned(${1:view}, ${2:loop}, ${3:alignment}${4:, ${5:stopMovement}});",
+    "detail": "Character.LockViewAligned(int view, int loop, Alignment alignment, optional StopMovementStyle)",
+    "documentation": "Lock to a specific loop with sprite alignment.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterlockviewaligned",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.LockViewFrame",
+    "insertText": "LockViewFrame(${1:view}, ${2:loop}, ${3:frame}${4:, ${5:stopMovement}});",
+    "detail": "Character.LockViewFrame(int view, int loop, int frame, optional StopMovementStyle)",
+    "documentation": "Show a specific frame and lock view until UnlockView.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterlockviewframe",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.LockViewOffset",
+    "insertText": "LockViewOffset(${1:view}, ${2:loop}, ${3:frame}, ${4:xOffset}, ${5:yOffset}${6:, ${7:stopMovement}});",
+    "detail": "Character.LockViewOffset(int view, int loop, int frame, int xOffset, int yOffset, optional StopMovementStyle)",
+    "documentation": "Lock to a frame with pixel offset adjustment.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterlockviewoffset",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.Loop",
+    "insertText": "Loop",
+    "detail": "Character.Loop -> int",
+    "documentation": "Current loop number within the view.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterloop"
+  },
+  {
+    "label": "Character.LoseInventory",
+    "insertText": "LoseInventory(${1:item});",
+    "detail": "Character.LoseInventory(InventoryItem *item)",
+    "documentation": "Remove one quantity of an inventory item from the character.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterloseinventory",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.ManualScaling",
+    "insertText": "ManualScaling",
+    "detail": "Character.ManualScaling -> bool",
+    "documentation": "When true, Scaling is manual; otherwise from walkable area.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactermanualscaling"
+  },
+  {
     "label": "Character.Move",
     "insertText": "Move(${1:x}, ${2:y}${3:, ${4:blocking}}${5:, ${6:walkWhere}});",
-    "detail": "Character.Move(int x, int y, optional BlockingStyle, optional WalkWhere)",
-    "documentation": "Move without playing walking animation.",
+    "detail": "Character.Move(int x, int y, optional BlockingStyle, optional WalkWhere=eWalkableAreas)",
+    "documentation": "Move directly to (x,y); may ignore walkable areas.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactermove",
     "kind": "Method",
     "receiver": "Character"
   },
   {
+    "label": "Character.MovementLinkedToAnimation",
+    "insertText": "MovementLinkedToAnimation",
+    "detail": "Character.MovementLinkedToAnimation -> bool",
+    "documentation": "Keep movement speed synchronized to animation frames.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactermovementlinkedtoanimation"
+  },
+  {
     "label": "Character.MoveStraight",
     "insertText": "MoveStraight(${1:x}, ${2:y}${3:, ${4:blocking}});",
     "detail": "Character.MoveStraight(int x, int y, optional BlockingStyle)",
-    "documentation": "Move in a straight line ignoring pathfinding as far as walkable allows (3.6.2+).",
+    "documentation": "Move in a straight line to (x,y) without animating walking.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactermovestraight",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.Moving",
+    "insertText": "Moving",
+    "detail": "Character.Moving -> bool (readonly)",
+    "documentation": "True while the character is moving.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactermoving"
+  },
+  {
+    "label": "Character.Name",
+    "insertText": "Name",
+    "detail": "Character.Name -> String",
+    "documentation": "Display name set in editor.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactername"
+  },
+  {
+    "label": "Character.NormalView",
+    "insertText": "NormalView",
+    "detail": "Character.NormalView -> int (readonly)",
+    "documentation": "Default walking view.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characternormalview"
+  },
+  {
+    "label": "Character.on",
+    "insertText": "on",
+    "detail": "Character.on -> int",
+    "documentation": "Enable (1) or disable (0) drawing and updates for the character.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characteron"
+  },
+  {
+    "label": "Character.PlaceOnWalkableArea",
+    "insertText": "PlaceOnWalkableArea();",
+    "detail": "Character.PlaceOnWalkableArea()",
+    "documentation": "Snap the character to the nearest walkable area beneath it.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterplaceonwalkablearea",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.PreviousRoom",
+    "insertText": "PreviousRoom",
+    "detail": "Character.PreviousRoom -> int (readonly)",
+    "documentation": "Room number previously occupied.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterpreviousroom"
+  },
+  {
+    "label": "Character.RemoveTint",
+    "insertText": "RemoveTint();",
+    "detail": "Character.RemoveTint()",
+    "documentation": "Remove explicit tint and revert to ambient/region tinting.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterremovetint",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.Room",
+    "insertText": "Room",
+    "detail": "Character.Room -> int (readonly)",
+    "documentation": "Current room number.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterroom"
+  },
+  {
+    "label": "Character.RunInteraction",
+    "insertText": "RunInteraction(${1:mode});",
+    "detail": "Character.RunInteraction(CursorMode mode)",
+    "documentation": "Run the character's interaction for the given cursor mode, if present.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterruninteraction",
     "kind": "Method",
     "receiver": "Character"
   },
   {
     "label": "Character.Say",
     "insertText": "Say(${1:message});",
-    "detail": "Character.Say(string message, ...)",
-    "documentation": "Play character speech according to speech style; supports voice tags.",
+    "detail": "Character.Say(String message, ...)",
+    "documentation": "Speak a line of dialog with talking animation.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersay",
     "kind": "Method",
     "receiver": "Character"
   },
   {
+    "label": "Character.SayAt",
+    "insertText": "SayAt(${1:x}, ${2:y}, ${3:width}, ${4:message});",
+    "detail": "Character.SayAt(int x, int y, int width, String message, ...)",
+    "documentation": "Speak at screen position in a text box of given width.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersayat",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.SayBackground",
+    "insertText": "SayBackground(${1:message});",
+    "detail": "Character.SayBackground(String message, ...) -> Overlay*",
+    "documentation": "Non-blocking speech that returns an overlay handle.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersaybackground",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.ScaleMoveSpeed",
+    "insertText": "ScaleMoveSpeed",
+    "detail": "Character.ScaleMoveSpeed -> bool",
+    "documentation": "Adjust movement speed in proportion to current scaling.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterscalemovespeed"
+  },
+  {
+    "label": "Character.ScaleVolume",
+    "insertText": "ScaleVolume",
+    "detail": "Character.ScaleVolume -> bool",
+    "documentation": "Adjust frame-linked sound volume based on current scaling.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterscalevolume"
+  },
+  {
+    "label": "Character.Scaling",
+    "insertText": "Scaling",
+    "detail": "Character.Scaling -> int",
+    "documentation": "Current scaling in percent (1..32767).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterscaling"
+  },
+  {
+    "label": "Character.ScriptName",
+    "insertText": "ScriptName",
+    "detail": "Character.ScriptName -> String (readonly)",
+    "documentation": "Unique script identifier of the character.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterscriptname"
+  },
+  {
+    "label": "Character.SetAsPlayer",
+    "insertText": "SetAsPlayer();",
+    "detail": "Character.SetAsPlayer()",
+    "documentation": "Make this the current player character.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersetasplayer",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.SetIdleView",
+    "insertText": "SetIdleView(${1:view}${2:, ${3:loop}}${4:, ${5:delay}});",
+    "detail": "Character.SetIdleView(int view, optional int loop, optional int delay)",
+    "documentation": "Assign an idle view (loop/delay optional).",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersetidleview",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.SetLightLevel",
+    "insertText": "SetLightLevel(${1:light});",
+    "detail": "Character.SetLightLevel(int light)",
+    "documentation": "Explicit per-character light amount; overrides ambient/region light.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersetlightlevel",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.SetProperty",
+    "insertText": "SetProperty(${1:property}, ${2:value});",
+    "detail": "Character.SetProperty(String property, int value) -> bool",
+    "documentation": "Set numeric/boolean custom property; returns success.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersetproperty",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.SetTextProperty",
+    "insertText": "SetTextProperty(${1:property}, ${2:value});",
+    "detail": "Character.SetTextProperty(String property, String value) -> bool",
+    "documentation": "Set text custom property; returns success.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersettextproperty",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.SetWalkSpeed",
+    "insertText": "SetWalkSpeed(${1:speedX}, ${2:speedY});",
+    "detail": "Character.SetWalkSpeed(int speedX, int speedY)",
+    "documentation": "Set walking speed in X and Y directions.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersetwalkspeed",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.Solid",
+    "insertText": "Solid",
+    "detail": "Character.Solid -> bool",
+    "documentation": "Whether the character blocks other characters.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactersolid"
+  },
+  {
+    "label": "Character.Speaking",
+    "insertText": "Speaking",
+    "detail": "Character.Speaking -> bool (readonly)",
+    "documentation": "True while the character is speaking.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterspeaking"
+  },
+  {
+    "label": "Character.SpeakingFrame",
+    "insertText": "SpeakingFrame",
+    "detail": "Character.SpeakingFrame -> int (readonly)",
+    "documentation": "Current frame of the talking animation.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterspeakingframe"
+  },
+  {
+    "label": "Character.SpeechAnimationDelay",
+    "insertText": "SpeechAnimationDelay",
+    "detail": "Character.SpeechAnimationDelay -> int",
+    "documentation": "Delay between talking frames (loops per frame).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterspeechanimationdelay"
+  },
+  {
+    "label": "Character.SpeechColor",
+    "insertText": "SpeechColor",
+    "detail": "Character.SpeechColor -> int",
+    "documentation": "Text color used for speech.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterspeechcolor"
+  },
+  {
+    "label": "Character.SpeechView",
+    "insertText": "SpeechView",
+    "detail": "Character.SpeechView -> int",
+    "documentation": "Talking view number.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterspeechview"
+  },
+  {
     "label": "Character.StopMoving",
     "insertText": "StopMoving();",
     "detail": "Character.StopMoving()",
-    "documentation": "Stop movement and set standing frame for current loop.",
+    "documentation": "Stop character movement immediately.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterstopmoving",
     "kind": "Method",
     "receiver": "Character"
   },
   {
+    "label": "Character.Think",
+    "insertText": "Think(${1:message});",
+    "detail": "Character.Think(String message, ...)",
+    "documentation": "Display a thought (blocking) using the thinking view.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterthink",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.Thinking",
+    "insertText": "Thinking",
+    "detail": "Character.Thinking -> bool (readonly)",
+    "documentation": "True while the character is thinking.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterthinking"
+  },
+  {
+    "label": "Character.ThinkingFrame",
+    "insertText": "ThinkingFrame",
+    "detail": "Character.ThinkingFrame -> int (readonly)",
+    "documentation": "Current frame of the thinking animation.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterthinkingframe"
+  },
+  {
+    "label": "Character.ThinkView",
+    "insertText": "ThinkView",
+    "detail": "Character.ThinkView -> int",
+    "documentation": "Thinking view number.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterthinkview"
+  },
+  {
+    "label": "Character.Tint",
+    "insertText": "Tint(${1:red}, ${2:green}, ${3:blue}, ${4:saturation}, ${5:luminance});",
+    "detail": "Character.Tint(int red, int green, int blue, int saturation, int luminance)",
+    "documentation": "Apply an explicit color tint to the character.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactertint",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.Transparency",
+    "insertText": "Transparency",
+    "detail": "Character.Transparency -> int",
+    "documentation": "Transparency percent 0..100 (100 = invisible).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactertransparency"
+  },
+  {
+    "label": "Character.TurnBeforeWalking",
+    "insertText": "TurnBeforeWalking",
+    "detail": "Character.TurnBeforeWalking -> bool",
+    "documentation": "Turn to new direction before starting to walk.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterturnbeforewalking"
+  },
+  {
+    "label": "Character.TurnWhenFacing",
+    "insertText": "TurnWhenFacing",
+    "detail": "Character.TurnWhenFacing -> bool",
+    "documentation": "Turn on the spot when changing standing direction.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterturnwhenfacing"
+  },
+  {
+    "label": "Character.UnlockView",
+    "insertText": "UnlockView();",
+    "detail": "Character.UnlockView()",
+    "documentation": "Release a previously locked view and resume normal behavior.",
+    "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterunlockview",
+    "kind": "Method",
+    "receiver": "Character"
+  },
+  {
+    "label": "Character.View",
+    "insertText": "View",
+    "detail": "Character.View -> int (readonly)",
+    "documentation": "Currently displayed view number.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterview"
+  },
+  {
     "label": "Character.Walk",
     "insertText": "Walk(${1:x}, ${2:y}${3:, ${4:blocking}}${5:, ${6:walkWhere}});",
-    "detail": "Character.Walk(int x, int y, optional BlockingStyle, optional WalkWhere)",
-    "documentation": "Walk with animation to coordinates.",
+    "detail": "Character.Walk(int x, int y, optional BlockingStyle, optional WalkWhere=eWalkableAreas)",
+    "documentation": "Walk to (x,y) optionally blocking; respects walkable areas by default.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterwalk",
     "kind": "Method",
     "receiver": "Character"
   },
   {
+    "label": "Character.WalkSpeedX",
+    "insertText": "WalkSpeedX",
+    "detail": "Character.WalkSpeedX -> int (readonly)",
+    "documentation": "Walking speed in X direction.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterwalkspeedx"
+  },
+  {
+    "label": "Character.WalkSpeedY",
+    "insertText": "WalkSpeedY",
+    "detail": "Character.WalkSpeedY -> int (readonly)",
+    "documentation": "Walking speed in Y direction.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterwalkspeedy"
+  },
+  {
     "label": "Character.WalkStraight",
     "insertText": "WalkStraight(${1:x}, ${2:y}${3:, ${4:blocking}});",
     "detail": "Character.WalkStraight(int x, int y, optional BlockingStyle)",
-    "documentation": "Walk in a straight line towards coordinates.",
+    "documentation": "Walk straight to (x,y) without pathfinding.",
     "url": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterwalkstraight",
     "kind": "Method",
     "receiver": "Character"
+  },
+  {
+    "label": "Character.x",
+    "insertText": "x",
+    "detail": "Character.x -> int",
+    "documentation": "Current X coordinate.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterx"
+  },
+  {
+    "label": "Character.y",
+    "insertText": "y",
+    "detail": "Character.y -> int",
+    "documentation": "Current Y coordinate.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#charactery"
+  },
+  {
+    "label": "Character.z",
+    "insertText": "z",
+    "detail": "Character.z -> int",
+    "documentation": "Current Z (height/levitation) value.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Character.html#characterz"
   },
   {
     "label": "DrawingSurface.Clear",
@@ -552,34 +1261,146 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/DynamicSprite.html#dynamicspritedelete"
   },
   {
+    "label": "GUI.AsTextWindow",
+    "insertText": "GUI.AsTextWindow",
+    "detail": "readonly TextWindowGUI* GUI.AsTextWindow",
+    "documentation": "Returns TextWindowGUI interface if GUI is a TextWindow, else null.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guistextwindow"
+  },
+  {
+    "label": "GUI.BackgroundColor",
+    "insertText": "GUI.BackgroundColor",
+    "detail": "int GUI.BackgroundColor",
+    "documentation": "Background color; 0 makes background fully transparent.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guibackgroundcolor"
+  },
+  {
+    "label": "GUI.BackgroundGraphic",
+    "insertText": "GUI.BackgroundGraphic",
+    "detail": "int GUI.BackgroundGraphic",
+    "documentation": "Background sprite slot; 0 removes background image.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guibackgroundgraphic"
+  },
+  {
+    "label": "GUI.BorderColor",
+    "insertText": "GUI.BorderColor",
+    "detail": "int GUI.BorderColor",
+    "documentation": "Border color; 0 makes border fully transparent (not for TextWindow).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guibordercolor"
+  },
+  {
     "label": "GUI.Centre",
     "insertText": "GUI.Centre()",
     "detail": "GUI.Centre() -> void",
-    "documentation": "Centers the GUI on the screen.",
+    "documentation": "Centers the GUI on screen.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guicentre"
   },
   {
+    "label": "GUI.Click",
+    "insertText": "GUI.Click()",
+    "detail": "GUI.Click() -> void",
+    "documentation": "Fires the GUI's OnClick event if assigned.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiclick"
+  },
+  {
+    "label": "GUI.Clickable",
+    "insertText": "GUI.Clickable",
+    "detail": "bool GUI.Clickable",
+    "documentation": "Enables or disables mouse interaction with the GUI.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiclickable"
+  },
+  {
+    "label": "GUI.ControlCount",
+    "insertText": "GUI.ControlCount",
+    "detail": "readonly int GUI.ControlCount",
+    "documentation": "Number of controls on the GUI.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guicontrolcount"
+  },
+  {
+    "label": "GUI.Controls",
+    "insertText": "GUI.Controls[${1:index}]",
+    "detail": "GUIControl* GUI.Controls[index]",
+    "documentation": "Indexer returning control at given index, or null.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guicontrols"
+  },
+  {
     "label": "GUI.GetAtScreenXY",
     "insertText": "GUI.GetAtScreenXY(${1:x}, ${2:y})",
-    "detail": "GUI.GetAtScreenXY(x:int, y:int) -> GUI*",
-    "documentation": "Returns the GUI under given SCREEN coordinates.",
+    "detail": "static GUI* GUI.GetAtScreenXY(x:int, y:int)",
+    "documentation": "Returns the topmost GUI at given SCREEN coords or null.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guigetatscreenxy"
   },
   {
     "label": "GUI.GetByName",
     "insertText": "GUI.GetByName(${1:scriptName})",
-    "detail": "GUI.GetByName(scriptName:string) -> GUI*",
-    "documentation": "Returns GUI by its script name.",
+    "detail": "static GUI* GUI.GetByName(scriptName:string)",
+    "documentation": "Returns GUI by its script name, or null.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guigetbyname"
+  },
+  {
+    "label": "GUI.Height",
+    "insertText": "GUI.Height",
+    "detail": "int GUI.Height",
+    "documentation": "GUI height in 320-style pixels.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiheight"
+  },
+  {
+    "label": "GUI.ID",
+    "insertText": "GUI.ID",
+    "detail": "readonly int GUI.ID",
+    "documentation": "Editor-assigned GUI ID.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiid"
+  },
+  {
+    "label": "GUI.PopupStyle",
+    "insertText": "GUI.PopupStyle",
+    "detail": "readonly GUIPopupStyle GUI.PopupStyle",
+    "documentation": "Popup behavior style (Normal, MouseYPos, Modal, Persistent).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guipopupstyle"
+  },
+  {
+    "label": "GUI.PopupYPos",
+    "insertText": "GUI.PopupYPos",
+    "detail": "int GUI.PopupYPos",
+    "documentation": "Y threshold for MouseYPos popup style.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guipopupypos"
+  },
+  {
+    "label": "GUI.ProcessClick",
+    "insertText": "GUI.ProcessClick(${1:x}, ${2:y}, ${3:button})",
+    "detail": "static void GUI.ProcessClick(x:int, y:int, MouseButton)",
+    "documentation": "Simulates a click at SCREEN coords that only affects GUIs/controls.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiprocessclick"
+  },
+  {
+    "label": "GUI.ScriptName",
+    "insertText": "GUI.ScriptName",
+    "detail": "readonly String GUI.ScriptName",
+    "documentation": "The GUI's unique script name.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiscriptname"
   },
   {
     "label": "GUI.SetPosition",
     "insertText": "GUI.SetPosition(${1:x}, ${2:y})",
     "detail": "GUI.SetPosition(x:int, y:int) -> void",
-    "documentation": "Moves the GUI to (x,y).",
+    "documentation": "Moves the GUI to (x,y) on screen.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guisetposition"
   },
@@ -592,20 +1413,60 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guisetsize"
   },
   {
+    "label": "GUI.Shown",
+    "insertText": "GUI.Shown",
+    "detail": "readonly bool GUI.Shown",
+    "documentation": "Indicates whether GUI is currently displayed on screen.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guishown"
+  },
+  {
     "label": "GUI.Transparency",
     "insertText": "GUI.Transparency",
-    "detail": "GUI.Transparency -> int (get/set)",
-    "documentation": "Translucency in percent (0 = opaque, 100 = invisible).",
+    "detail": "int GUI.Transparency",
+    "documentation": "GUI translucency 0..100 (100 = invisible).",
     "kind": "property",
     "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guitransparency"
   },
   {
     "label": "GUI.Visible",
     "insertText": "GUI.Visible",
-    "detail": "GUI.Visible -> bool (get/set)",
-    "documentation": "Show or hide the GUI. Behavior depends on PopupStyle.",
+    "detail": "bool GUI.Visible",
+    "documentation": "Visibility toggle; behavior depends on PopupStyle.",
     "kind": "property",
     "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guivisible"
+  },
+  {
+    "label": "GUI.Width",
+    "insertText": "GUI.Width",
+    "detail": "int GUI.Width",
+    "documentation": "GUI width in 320-style pixels.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiwidth"
+  },
+  {
+    "label": "GUI.X",
+    "insertText": "GUI.X",
+    "detail": "int GUI.X",
+    "documentation": "GUI left X position (screen coords).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guix"
+  },
+  {
+    "label": "GUI.Y",
+    "insertText": "GUI.Y",
+    "detail": "int GUI.Y",
+    "documentation": "GUI top Y position (screen coords).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guiy"
+  },
+  {
+    "label": "GUI.ZOrder",
+    "insertText": "GUI.ZOrder",
+    "detail": "int GUI.ZOrder",
+    "documentation": "Relative drawing order among GUIs/Overlays.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/GUI.html#guizorder"
   },
   {
     "label": "GUIControl.GetAtScreenXY",
@@ -896,36 +1757,156 @@
     "link": "https://adventuregamestudio.github.io/ags-manual/Region.html#regiongetatroomxy"
   },
   {
+    "label": "Room.BackgroundCount",
+    "insertText": "Room.BackgroundCount",
+    "detail": "readonly static int Room.BackgroundCount",
+    "documentation": "Number of background frames in the room.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roombackgroundcount"
+  },
+  {
+    "label": "Room.BottomEdge",
+    "insertText": "Room.BottomEdge",
+    "detail": "readonly static int Room.BottomEdge",
+    "documentation": "Room bottom Y edge, from Room Settings.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roombottomedge"
+  },
+  {
+    "label": "Room.ColorDepth",
+    "insertText": "Room.ColorDepth",
+    "detail": "readonly static int Room.ColorDepth",
+    "documentation": "Background color depth (bits).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomcolordepth"
+  },
+  {
+    "label": "Room.Exists",
+    "insertText": "Room.Exists(${1:room})",
+    "detail": "static bool Room.Exists(room:int)",
+    "documentation": "Returns true if a room with given number exists.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomexists"
+  },
+  {
     "label": "Room.GetDrawingSurfaceForBackground",
-    "insertText": "Room.GetDrawingSurfaceForBackground(${1:frame})",
-    "detail": "Room.GetDrawingSurfaceForBackground(optional frame:int) -> DrawingSurface*",
-    "documentation": "Returns a DrawingSurface for the room background frame.",
+    "insertText": "Room.GetDrawingSurfaceForBackground(${1:backgroundNumber})",
+    "detail": "static DrawingSurface* Room.GetDrawingSurfaceForBackground(optional backgroundNumber:int)",
+    "documentation": "Returns a DrawingSurface for the (optionally specified) background frame.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomgetdrawingsurfaceforbackground"
   },
   {
     "label": "Room.GetProperty",
-    "insertText": "Room.GetProperty(${1:name})",
-    "detail": "Room.GetProperty(name:string) -> int",
-    "documentation": "Reads a numeric or bool custom property.",
+    "insertText": "Room.GetProperty(${1:property})",
+    "detail": "static int Room.GetProperty(property:string)",
+    "documentation": "Returns a numeric or boolean custom property of current room.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomgetproperty"
   },
   {
     "label": "Room.GetTextProperty",
-    "insertText": "Room.GetTextProperty(${1:name})",
-    "detail": "Room.GetTextProperty(name:string) -> String",
-    "documentation": "Reads a text custom property.",
+    "insertText": "Room.GetTextProperty(${1:property})",
+    "detail": "static String Room.GetTextProperty(property:string)",
+    "documentation": "Returns a text custom property of current room.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomgettextproperty"
   },
   {
+    "label": "Room.Height",
+    "insertText": "Room.Height",
+    "detail": "readonly static int Room.Height",
+    "documentation": "Room height in pixels.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomheight"
+  },
+  {
+    "label": "Room.LeftEdge",
+    "insertText": "Room.LeftEdge",
+    "detail": "readonly static int Room.LeftEdge",
+    "documentation": "Room left X edge, from Room Settings.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomleftedge"
+  },
+  {
+    "label": "Room.Messages",
+    "insertText": "Room.Messages[${1:message}]",
+    "detail": "readonly static String Room.Messages[message:int]",
+    "documentation": "Returns the text of a room message.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roommessages"
+  },
+  {
+    "label": "Room.MusicOnLoad",
+    "insertText": "Room.MusicOnLoad",
+    "detail": "readonly static int Room.MusicOnLoad",
+    "documentation": "Obsolete: music to play when entering room (legacy).",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roommusiconload"
+  },
+  {
+    "label": "Room.NearestWalkableArea",
+    "insertText": "Room.NearestWalkableArea(${1:x}, ${2:y})",
+    "detail": "static Point* Room.NearestWalkableArea(x:int, y:int)",
+    "documentation": "Nearest room coordinate on any walkable area to (x,y).",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomnearestwalkablearea"
+  },
+  {
+    "label": "Room.ObjectCount",
+    "insertText": "Room.ObjectCount",
+    "detail": "readonly static int Room.ObjectCount",
+    "documentation": "Number of objects in the room.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomobjectcount"
+  },
+  {
     "label": "Room.ProcessClick",
     "insertText": "Room.ProcessClick(${1:x}, ${2:y}, ${3:mode})",
-    "detail": "Room.ProcessClick(x:int, y:int, mode:CursorMode) -> void",
-    "documentation": "Simulates a click on the room at SCREEN coordinates in the given mode.",
+    "detail": "static void Room.ProcessClick(x:int, y:int, CursorMode)",
+    "documentation": "Simulates a click at SCREEN coords affecting only room elements.",
     "kind": "method",
     "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomprocessclick"
+  },
+  {
+    "label": "Room.RightEdge",
+    "insertText": "Room.RightEdge",
+    "detail": "readonly static int Room.RightEdge",
+    "documentation": "Room right X edge, from Room Settings.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomrightedge"
+  },
+  {
+    "label": "Room.SetProperty",
+    "insertText": "Room.SetProperty(${1:property}, ${2:value})",
+    "detail": "static bool Room.SetProperty(property:string, value:int)",
+    "documentation": "Sets a numeric/boolean custom property of current room.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomsetproperty"
+  },
+  {
+    "label": "Room.SetTextProperty",
+    "insertText": "Room.SetTextProperty(${1:property}, ${2:value})",
+    "detail": "static bool Room.SetTextProperty(property:string, value:string)",
+    "documentation": "Sets a text custom property of current room.",
+    "kind": "method",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomsettextproperty"
+  },
+  {
+    "label": "Room.TopEdge",
+    "insertText": "Room.TopEdge",
+    "detail": "readonly static int Room.TopEdge",
+    "documentation": "Room top Y edge, from Room Settings.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomtopedge"
+  },
+  {
+    "label": "Room.Width",
+    "insertText": "Room.Width",
+    "detail": "readonly static int Room.Width",
+    "documentation": "Room width in pixels.",
+    "kind": "property",
+    "link": "https://adventuregamestudio.github.io/ags-manual/Room.html#roomwidth"
   },
   {
     "label": "Screen.RoomToScreenPoint",
